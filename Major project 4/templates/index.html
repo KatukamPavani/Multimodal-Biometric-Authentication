@@ -1,0 +1,63 @@
+
+
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Authentication - Biometric System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="auth-card">
+        <div class="card-header">
+            <h2><i class="fas fa-fingerprint"></i> Biometric Authentication</h2>
+            <p>Upload your face, fingerprint, and iris images for authentication</p>
+        </div>
+        
+        <form id="authForm" class="auth-form" enctype="multipart/form-data">
+            <div class="upload-section">
+                <div class="upload-group">
+                    <label for="face" class="upload-label">
+                        <i class="fas fa-user"></i>
+                        <span>Face Image</span>
+                    </label>
+                    <input type="file" id="face" name="face" accept="image/*" required>
+                    <div class="file-preview" id="face-preview"></div>
+                </div>
+                
+                <div class="upload-group">
+                    <label for="fingerprint" class="upload-label">
+                        <i class="fas fa-fingerprint"></i>
+                        <span>Fingerprint</span>
+                    </label>
+                    <input type="file" id="fingerprint" name="fingerprint" accept="image/*" required>
+                    <div class="file-preview" id="fingerprint-preview"></div>
+                </div>
+                
+                <div class="upload-group">
+                    <label for="iris" class="upload-label">
+                        <i class="fas fa-eye"></i>
+                        <span>Iris Image</span>
+                    </label>
+                    <input type="file" id="iris" name="iris" accept="image/*" required>
+                    <div class="file-preview" id="iris-preview"></div>
+                </div>
+            </div>
+            
+            <button type="submit" class="auth-btn" id="authBtn">
+                <i class="fas fa-shield-alt"></i>
+                Authenticate
+            </button>
+        </form>
+        
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing authentication...</p>
+        </div>
+        
+        <div id="result" class="result" style="display: none;">
+            <div id="result-content"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,14 @@
+# requirements.txt - Updated dependencies for advanced biometric system
+
+Flask==3.0.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+scikit-learn==1.3.2
+scipy==1.11.4
+Pillow==10.1.0
+
+# Optional but recommended for better performance
+opencv-contrib-python==4.8.1.78
+
+# For database
+# (sqlite3 is built into Python, no need to install)

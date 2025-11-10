@@ -1,0 +1,110 @@
+<!-- templates/add_person.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Person - Biometric System</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">
+                <i class="fas fa-shield-alt"></i>
+                Biometric Auth System
+            </h1>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a></li>
+                <li><a href="/add_person" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Add Person
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="auth-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-user-plus"></i> Add New Person</h2>
+                    <p>Register a new person in the biometric system</p>
+                </div>
+                
+                <form id="addPersonForm" class="auth-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="person_id">Person ID:</label>
+                        <input type="number" id="person_id" name="person_id" min="1" max="100" required 
+                               placeholder="Enter unique person ID (1-100)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Name (Optional):</label>
+                        <input type="text" id="name" name="name" maxlength="100" 
+                               placeholder="Enter person's name">
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-group">
+                            <label for="face" class="upload-label">
+                                <i class="fas fa-user"></i>
+                                <span>Face Images</span>
+                            </label>
+                            <input type="file" id="face" name="face" accept="image/*" multiple required>
+                            <div class="file-preview" id="face-preview">No files selected</div>
+                            <small>Upload multiple face images for better accuracy</small>
+                        </div>
+                        
+                        <div class="upload-group">
+                            <label for="fingerprint" class="upload-label">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Fingerprint Images</span>
+                            </label>
+                            <input type="file" id="fingerprint" name="fingerprint" accept="image/*" multiple required>
+                            <div class="file-preview" id="fingerprint-preview">No files selected</div>
+                            <small>Upload multiple fingerprint images for better accuracy</small>
+                        </div>
+                        
+                        <div class="upload-group">
+                            <label for="iris" class="upload-label">
+                                <i class="fas fa-eye"></i>
+                                <span>Iris Images</span>
+                            </label>
+                            <input type="file" id="iris" name="iris" accept="image/*" multiple required>
+                            <div class="file-preview" id="iris-preview">No files selected</div>
+                            <small>Upload multiple iris images for better accuracy</small>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Person
+                    </button>
+                </form>
+                
+                <div class="retrain-section">
+                    <h3>Model Management</h3>
+                    <p>After adding new persons, retrain the model for better accuracy</p>
+                    <button id="retrainBtn" class="retrain-btn">
+                        <i class="fas fa-cog"></i>
+                        Retrain Model
+                    </button>
+                </div>
+                
+                <div id="addPersonResult" class="result" style="display: none;">
+                    <div id="addPersonResultContent"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Biometric Authentication System. All rights reserved.</p>
+    </footer>
+
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
